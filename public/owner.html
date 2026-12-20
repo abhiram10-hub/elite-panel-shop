@@ -1,1 +1,102 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elite Owner Panel</title><link rel="stylesheet" href="/style.css"></head><body><header><b>ELITE <span>OWNER PANEL</span></b><a href="/">Public shop</a></header><main><section class="hero"><p class="eyebrow">PRIVATE CONTROL CENTER</p><h1>Owner <span>Dashboard</span></h1><p>Manage reseller accounts, catalogue pricing and provider status.</p></section><section id="ownerLogin" class="panel"><h2>Owner login</h2><form onsubmit="ownerLogin(event)"><input name="email" type="email" placeholder="Owner email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form><p id="ownerMsg"></p></section><section id="dashboard" class="hidden"><div class="stats"><div class="panel"><small>Provider status</small><h2 id="providerStatus">Not checked</h2></div><div class="panel"><small>Accounts</small><h2 id="userCount">—</h2></div><div class="panel"><small>Products</small><h2 id="productCount">—</h2></div></div><div class="grid"><section class="panel"><h2>Create reseller</h2><form onsubmit="createReseller(event)"><input name="email" type="email" placeholder="Reseller email" required><input name="password" type="password" minlength="8" placeholder="Temporary password" required><button>Create reseller</button></form><p id="resellerMsg"></p></section><section class="panel"><h2>Provider connection</h2><button onclick="providerCheck()">Check API dashboard</button><pre id="providerData">API status not checked.</pre></section></div><section class="panel"><h2>Reseller & customer accounts</h2><button onclick="loadUsers()">Refresh accounts</button><div id="users"></div></section><section class="panel"><h2>Products & prices</h2><p class="muted">Add provider plans after verifying the exact plan IDs and provider pricing.</p><form onsubmit="saveProduct(event)"><input name="provider_plan_id" placeholder="Provider plan ID"><input name="name" placeholder="Product name" required><input name="duration" placeholder="Duration"><input name="provider_price" type="number" min="0" step="0.01" placeholder="Provider price"><input name="customer_price" type="number" min="0" step="0.01" placeholder="Customer price" required><input name="reseller_price" type="number" min="0" step="0.01" placeholder="Reseller price" required><button>Save product</button></form><div id="products"></div></section></section></main><script src="/owner.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Owner Panel</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<b>ELITE <span>OWNER PANEL</span></b>
+<a href="/">Public shop</a>
+</header>
+
+<main>
+<section class="hero">
+<p class="eyebrow">PRIVATE CONTROL CENTER</p>
+<h1>Elite <span>Owner Panel</span></h1>
+<p>Manage your reseller shop.</p>
+</section>
+
+<section id="ownerLogin" class="panel">
+<h2>Owner Login</h2>
+<form onsubmit="ownerLogin(event)">
+<input name="email" type="email" placeholder="Owner email" required>
+<input name="password" type="password" placeholder="Password" required>
+<button>Sign in</button>
+</form>
+<p id="ownerMsg"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<nav class="panel" style="display:flex;gap:10px;flex-wrap:wrap">
+<button onclick="showTab('generator')">Reseller Generator</button>
+<button onclick="showTab('management')">Management</button>
+<button onclick="showTab('overview')">Dashboard</button>
+</nav>
+
+<section id="generator" class="panel">
+<h2>Reseller Generator</h2>
+<p>Generate reseller login credentials automatically.</p>
+<button onclick="generateReseller()">Generate Email & Password</button>
+<div id="generatedResult" class="hidden">
+<p>Email / Login ID</p>
+<input id="generatedEmail" readonly>
+<p>Password</p>
+<input id="generatedPassword" readonly>
+<button onclick="copyCredentials()">Copy Credentials</button>
+</div>
+<p id="resellerMsg"></p>
+</section>
+
+<section id="management" class="hidden">
+<div class="panel">
+<h2>Account Management</h2>
+<button onclick="loadUsers()">Refresh Accounts</button>
+<div id="users"></div>
+</div>
+
+<div class="panel">
+<h2>Products & Prices</h2>
+<form onsubmit="saveProduct(event)">
+<input name="provider_plan_id" placeholder="Provider Plan ID">
+<input name="name" placeholder="Product name" required>
+<input name="duration" placeholder="Duration">
+<input name="provider_price" type="number" min="0" step="0.01" placeholder="Provider price">
+<input name="customer_price" type="number" min="0" step="0.01" placeholder="Customer price" required>
+<input name="reseller_price" type="number" min="0" step="0.01" placeholder="Reseller price" required>
+<button>Save Product</button>
+</form>
+<div id="products"></div>
+</div>
+</section>
+
+<section id="overview" class="hidden">
+<div class="stats">
+<div class="panel">
+<small>Provider Status</small>
+<h2 id="providerStatus">Not checked</h2>
+</div>
+<div class="panel">
+<small>Accounts</small>
+<h2 id="userCount">—</h2>
+</div>
+<div class="panel">
+<small>Products</small>
+<h2 id="productCount">—</h2>
+</div>
+</div>
+<div class="panel">
+<h2>Provider Connection</h2>
+<button onclick="providerCheck()">Check API Dashboard</button>
+<pre id="providerData">Not checked.</pre>
+</div>
+</section>
+</section>
+</main>
+
+<script src="/owner.js"></script>
+</body>
+</html>
