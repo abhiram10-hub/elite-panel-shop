@@ -4,6 +4,7 @@ import session from "express-session";
 import bcrypt from "bcryptjs";
 import { pool } from "./db.js";
 import { provider } from "./tmpanel.js";
+import { readFile } from "node:fs/promises";
 
 const app = express();
 app.use(express.json());
@@ -82,4 +83,54 @@ app.get("/api/history", auth, async (req,res) => {
   res.json({orders:rows});
 });
 app.get("/api/health", (_req,res)=>res.json({ok:true}));
-app.listen(process.env.PORT||3000,()=>console.log(`ELITE PANEL SHOP running on ${process.env.PORT||3000}`));
+async function startServer() {
+  try {
+    // Automatically create database tables
+    const schema = await readFile(
+      new URL("../db/schema.sql", import.meta.url),
+      "utf8"
+    );
+    await pool.query(schema);
+    console.log("Database tables initialized.");
+
+    // Automatically create the first owner
+    const email = String(process.env.OWNER_EMAIL || "")
+      .trim()
+      .toLowerCase();
+    const password = String(process.env.OWNER_PASSWORD || "");
+
+    if (!email.includes("@") || password.length < 8) {
+      throw new Error("Valid OWNER_EMAIL and OWNER_PASSWORD are required.");
+    }
+
+    const hash = await bcrypt.hash(password, 12);
+
+    await pool.query(
+      `INSERT INTO users (email, password_hash, role)
+       VALUES ($1, $2, 'owner')
+       ON CONFLICT (email) DO NOTHING`,
+      [email, hash]
+    );
+
+    const result = await pool.query(
+      "SELECT role FROM users WHERE email=$1",
+      [email]
+    );
+
+    if (result.rows[0]?.role !== "owner") {
+      throw new Error("OWNER_EMAIL already belongs to a non-owner account.");
+    }
+
+    console.log("Owner account initialized.");
+
+    app.listen(process.env.PORT || 3000, () => {
+      console.log("ELITE PANEL SHOP is running.");
+    });
+
+  } catch (error) {
+    console.error("Startup failed:", error);
+    process.exit(1);
+  }
+}
+
+startServer();
