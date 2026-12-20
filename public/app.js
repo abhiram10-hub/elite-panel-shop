@@ -27,18 +27,22 @@ async function submitAuth(e, url) {
       return;
     }
 
-    if (url === "/api/login" && d.user) {
+    if (url === "/api/login") {
       if (d.user.role === "owner") {
-        window.location.href = "/owner.html";
+        location.href = "/owner.html";
+      } else if (d.user.role === "reseller") {
+        location.href = "/reseller.html";
       } else {
-        window.location.href = "/dashboard.html";
+        location.href = "/";
+        msg.textContent = "Customer login successful.";
       }
       return;
     }
 
-    msg.textContent = "Account created. Please sign in.";
+    msg.textContent = "Account created. Please login.";
+    show("login");
 
-  } catch (err) {
-    msg.textContent = "Connection error. Please try again.";
+  } catch {
+    msg.textContent = "Connection error.";
   }
 }
