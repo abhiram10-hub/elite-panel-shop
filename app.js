@@ -1,2 +1,0 @@
-function show(id){document.querySelectorAll("#shop form").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
-async function submitAuth(e,url){e.preventDefault();const body=Object.fromEntries(new FormData(e.target));const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();document.getElementById("msg").textContent=r.ok?"Account ready.":(d.error||"Something went wrong.");}
