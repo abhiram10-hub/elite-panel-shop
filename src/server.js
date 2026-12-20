@@ -7,6 +7,7 @@ import { provider } from "./tmpanel.js";
 import { readFile } from "node:fs/promises";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use(express.static("public"));
 app.use(session({ secret: process.env.SESSION_SECRET || "dev-only-change-me", resave: false, saveUninitialized: false, cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" } }));
